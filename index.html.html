@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhai Tu Rehne De! — Campus Survival</title>
+<style>
+:root{--bg:#080e1b;--panel:#111d31;--line:#263b58;--cyan:#55e6dc;--gold:#ffc76a;--pink:#ff789d;--ink:#eaf4ff;--muted:#9bb0c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a3550 0,#0b1425 42%,#070c17 100%);color:var(--ink);font:15px/1.4 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid #253a53;background:#091321dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#5ef0df,#168f9b);display:grid;place-items:center;color:#06212a;font-size:24px;box-shadow:0 0 25px #37d9cf55}.brand h1{font-size:18px;margin:0;letter-spacing:.6px}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
+.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#101d30;padding:8px 13px;border-radius:12px;min-width:88px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.3px}.stat b{font-size:17px;color:var(--gold)}
+main{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.stage{min-width:0}.missionbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(100deg,#132940,#142237);border:1px solid #2a4661;border-radius:16px;padding:12px 16px;margin-bottom:12px}.missionbar strong{color:var(--cyan)}.missionbar small{color:var(--muted)}
+.gameframe{position:relative;border:1px solid #2b4660;border-radius:20px;overflow:hidden;background:#101d2a;box-shadow:0 22px 60px #0008}.gameframe canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:auto}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#06101dcc;backdrop-filter:blur(8px);z-index:3;padding:20px}.modal{width:min(490px,95%);background:linear-gradient(145deg,#182c43,#0e192b);border:1px solid #45617b;border-radius:22px;padding:26px;box-shadow:0 25px 80px #000b;text-align:center}.modal h2{font-size:28px;margin:5px 0 8px}.modal p{color:#b8c8d9}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:3px;font-weight:800}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;color:#062029;background:linear-gradient(100deg,#68f2dc,#55bde5);box-shadow:0 7px 20px #35d8d044;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#243b54;color:#d9e9f8;box-shadow:none;border:1px solid #45617b}.btn.warn{background:linear-gradient(100deg,#ffd17b,#ff9c79);color:#321b0b}
+.toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#0b1d2bed;border:1px solid #53ddce;color:#eafffb;border-radius:12px;padding:11px 17px;font-weight:800;box-shadow:0 8px 28px #0008;z-index:2;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}.toast.show{opacity:1}
+.sidebar{display:flex;flex-direction:column;gap:12px}.card{background:linear-gradient(145deg,#142238,#0e192a);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 10px 28px #0003}.card h3{font-size:13px;margin:0 0 12px;letter-spacing:1.4px;text-transform:uppercase;color:#d8e8f6}.objective{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #24364d}.objective:first-of-type{border-top:0}.tick{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#26394f;display:grid;place-items:center;color:#8299b0;font-weight:900}.objective.done .tick{background:#164d4c;color:#69f1d9}.objective b{display:block;font-size:13px}.objective small{color:var(--muted);font-size:11px}.progress{height:7px;border-radius:8px;background:#26394f;margin-top:7px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#4ee2d3,#8cdbff);width:0;transition:width .3s}
+.activity{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow:auto}.event{font-size:12px;color:#b9c9d9;padding:8px 9px;background:#0b1727;border-radius:9px;border-left:3px solid #4dd9cc}.event.gold{border-color:var(--gold)}.event.pink{border-color:var(--pink)}
+.controls{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 4px;color:var(--muted);font-size:12px}.key{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid #405874;border-radius:6px;background:#14243a;color:#e5f5ff;font-weight:800}
+.mobile{display:none;gap:8px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,34px);gap:4px}.pad button,.act{border:1px solid #45617b;background:#162b43;color:#e5f4ff;border-radius:8px;font-weight:900}.pad button:active,.act:active{background:#28616b}.act{padding:10px 14px;background:#15565a;border-color:#48cfc5}
+@media(max-width:900px){main{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .card:last-child{grid-column:1/-1}}
+@media(max-width:600px){header{padding:11px;align-items:flex-start;flex-direction:column}.stats{width:100%}.stat{flex:1;min-width:0;padding:6px 9px}main{padding:10px}.sidebar{grid-template-columns:1fr}.sidebar .card:last-child{grid-column:auto}.controls{align-items:flex-start;flex-direction:column}.mobile{display:flex}.gameframe canvas{aspect-ratio:4/3}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🎓</div><div><h1>BHAI TU REHNE DE!</h1><small>UNIVERSITY SURVIVAL • FINAL SEMESTER MODE</small></div></div>
+<div class="stats"><div class="stat"><small>Score</small><b id="score">000</b></div><div class="stat"><small>Deadline</small><b id="timer">02:00</b></div><div class="stat"><small>Campus rank</small><b id="rank">Intern</b></div></div></header>
+<main><section class="stage">
+<div class="missionbar"><div><strong id="missionTitle">MISSION 01 — THE ACADEMIC DAMAGE</strong><br><small id="missionHint">Find the Library. Collect your study supplies.</small></div><button class="btn secondary" id="pauseBtn">Ⅱ Pause</button></div>
+<div class="gameframe"><canvas id="game" width="960" height="540" aria-label="University campus game"></canvas><div class="toast" id="toast"></div>
+<div class="overlay" id="start"><div class="modal"><div class="eyebrow">WELCOME TO CAMPUS SURVIVAL</div><h2>Assignment due. Brain missing.</h2><p>Campus mein ghoomna band karo. 3 missions complete karo, warna submission desk tumhari shakal bhi accept nahi karega.</p><p style="color:#65e9dc">WASD / Arrow keys to move • E to interact</p><button class="btn" id="startBtn">ENTER THE CHAOS →</button></div></div>
+<div class="overlay" id="pause" style="display:none"><div class="modal"><div class="eyebrow">TIMEOUT</div><h2>Campus paused.</h2><p>Thora sa break. Bas reels mat khol lena.</p><button class="btn" id="resumeBtn">BACK TO SURVIVAL</button></div></div>
+<div class="overlay" id="quiz" style="display:none"><div class="modal"><div class="eyebrow">COMPUTER LAB • POP QUIZ</div><h2 id="quizQ">Question</h2><div id="answers" style="display:grid;gap:9px;margin:18px 0"></div><button class="btn secondary" id="closeQuiz">Not now</button></div></div>
+<div class="overlay" id="finish" style="display:none"><div class="modal"><div class="eyebrow">MISSION REPORT</div><h2 id="finishTitle">Campus survived!</h2><p id="finishText"></p><button class="btn" id="againBtn">PLAY AGAIN ↻</button></div></div>
+</div>
+<div class="controls"><div>Move <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> / arrows &nbsp; Interact <span class="key">E</span> &nbsp; Pause <span class="key">P</span></div><div class="mobile"><div class="pad"><span></span><button data-k="ArrowUp">▲</button><span></span><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button></div><button class="act" id="mobileAct">INTERACT</button></div></div>
+</section>
+<aside class="sidebar">
+<div class="card"><h3>📌 Mission tracker</h3>
+<div class="objective" id="o1"><div class="tick">1</div><div><b>Library loot run</b><small>Collect 3 study supplies</small><div class="progress"><i id="p1"></i></div><small id="p1t">0 / 3 collected</small></div></div>
+<div class="objective" id="o2"><div class="tick">2</div><div><b>Lab brain check</b><small>Answer 2 DSA questions</small><div class="progress"><i id="p2"></i></div><small id="p2t">0 / 2 correct</small></div></div>
+<div class="objective" id="o3"><div class="tick">3</div><div><b>Canteen side quest</b><small>Complete 2 campus errands</small><div class="progress"><i id="p3"></i></div><small id="p3t">0 / 2 done</small></div></div>
+<div class="objective" id="o4"><div class="tick">4</div><div><b>Final submission</b><small>Reach the Submission Desk</small></div></div>
+</div>
+<div class="card"><h3>🎒 Backpack</h3><div id="bag" style="display:flex;gap:7px;flex-wrap:wrap;color:#9bb0c9;font-size:12px">Empty. Academic weapon not found.</div></div>
+<div class="card"><h3>📟 Campus feed</h3><div class="activity" id="feed"><div class="event">09:00 — You entered campus. Regrets loading…</div></div></div>
+<div class="card"><h3>💡 Nearby intel</h3><div id="intel" style="font-size:12px;color:#a9bfd4">Explore the campus. Buildings have a suspicious amount of responsibilities.</div></div>
+</aside></main>
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d'),W=960,H=540;
+const keys={},player={x:470,y:275,r:13,speed:3.1,dir:0},state={started:false,paused:false,score:0,time:120,items:0,correct:0,errands:0,done:false,quizOpen:false,toastT:0,near:null,feed:[],last:0};
+const buildings=[
+ {id:'library',x:85,y:75,w:205,h:120,name:'LIBRARY',sub:'Loot your study supplies',color:'#246e78',emoji:'📚'},
+ {id:'lab',x:670,y:70,w:205,h:120,name:'COMPUTER LAB',sub:'Test that DSA knowledge',color:'#3c568e',emoji:'💻'},
+ {id:'canteen',x:85,y:345,w:205,h:120,name:'CANTEEN',sub:'Two errands. No food coma.',color:'#98643c',emoji:'🍕'},
+ {id:'submit',x:670,y:345,w:205,h:120,name:'SUBMISSION DESK',sub:'The final boss',color:'#79518f',emoji:'📨'}
+];
+const items=[{x:350,y:105,n:'Highlighter',e:'🖍️'},{x:520,y:110,n:'Notebook',e:'📓'},{x:450,y:430,n:'USB Drive',e:'💾'}].map((a,i)=>({...a,taken:false}));
+const quizzes=[
+ {q:'Which data structure follows FIFO?',a:['Stack','Queue','Tree'],correct:1},
+ {q:'Which operation removes the top stack item?',a:['Pop','Push','Peek'],correct:0},
+ {q:'A node in a singly linked list stores…',a:['Only data','Data + next pointer','Two pointers'],correct:1},
+ {q:'Binary search works best on…',a:['Unsorted data','Sorted data','Random data'],correct:1}
+];
+let quizIndex=0;
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ // grass and paths
+ ctx.fillStyle='#315c50';ctx.fillRect(0,0,W,H);
+ for(let y=0;y<H;y+=42)for(let x=0;x<W;x+=42){ctx.fillStyle=((x+y)/42)%2?'#376455':'#345f52';ctx.fillRect(x,y,40,40)}
+ ctx.fillStyle='#b5a987';ctx.fillRect(0,245,W,62);ctx.fillRect(430,0,90,H);
+ ctx.fillStyle='#c9bb96';for(let x=10;x<W;x+=44){ctx.fillRect(x,271,22,4)}for(let y=10;y<H;y+=44){ctx.fillRect(453,y,4,22)}
+ // garden planters
+ for(const [x,y] of [[330,205],[585,205],[330,330],[585,330]]){rounded(x,y,46,28,8,'#715b43');ctx.fillStyle='#4a9a69';ctx.beginPath();ctx.arc(x+23,y+8,13,0,7);ctx.fill()}
+ // buildings
+ buildings.forEach(b=>{ctx.fillStyle='#0005';ctx.fillRect(b.x+8,b.y+12,b.w,b.h);rounded(b.x,b.y,b.w,b.h,13,b.color,'#d2d7c6');ctx.fillStyle='#172b3b';ctx.fillRect(b.x+12,b.y+12,b.w-24,30);ctx.fillStyle='#f2f2df';ctx.font='bold 15px Segoe UI';ctx.fillText(b.name,b.x+23,b.y+32);ctx.font='42px Segoe UI';ctx.fillText(b.emoji,b.x+18,b.y+82);ctx.fillStyle='#f2e9d4';ctx.font='12px Segoe UI';ctx.fillText(b.sub,b.x+72,b.y+79);ctx.fillStyle='#e0c99a';ctx.fillRect(b.x+b.w/2-18,b.y+b.h-23,36,23)});
+ // decor trees
+ for(const [x,y] of [[45,45],[400,55],[615,55],[920,45],[45,495],[400,495],[620,495],[920,495],[315,280],[640,280]]){ctx.fillStyle='#513d2c';ctx.fillRect(x-4,y,8,18);ctx.fillStyle='#2c8b61';ctx.beginPath();ctx.arc(x,y-5,17,0,7);ctx.fill();ctx.fillStyle='#55a66e';ctx.beginPath();ctx.arc(x-7,y-10,8,0,7);ctx.fill()}
+ // collectables
+ items.filter(i=>!i.taken).forEach(i=>{ctx.shadowColor='#ffe18a';ctx.shadowBlur=18;ctx.font='25px Segoe UI';ctx.fillText(i.e,i.x-12,i.y+9);ctx.shadowBlur=0;ctx.fillStyle='#fff3bd';ctx.font='10px Segoe UI';ctx.fillText('PICK UP',i.x-20,i.y+24)});
+ // player shadow/body
+ ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(player.x,player.y+15,14,6,0,0,7);ctx.fill();
+ ctx.fillStyle='#f2c9a5';ctx.beginPath();ctx.arc(player.x,player.y-9,8,0,7);ctx.fill();ctx.fillStyle='#253c67';ctx.beginPath();ctx.roundRect(player.x-10,player.y-3,20,23,6);ctx.fill();ctx.fillStyle='#ffca74';ctx.fillRect(player.x-9,player.y+3,18,4);ctx.fillStyle='#18263a';ctx.fillRect(player.x-8,player.y+18,6,8);ctx.fillRect(player.x+3,player.y+18,6,8);
+ // prompt
+ if(state.near){rounded(player.x-85,player.y-58,170,29,9,'#091726eF','#64e5d8');ctx.fillStyle='#efffff';ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.fillText('E  •  '+state.near.label,player.x,player.y-39);ctx.textAlign='left'}
+ requestAnimationFrame(draw)
+}
+function feed(msg,type=''){const d=document.createElement('div');d.className='event '+type;d.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' — '+msg;const f=document.getElementById('feed');f.prepend(d);while(f.children.length>7)f.lastChild.remove();toast(msg); }
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(state.toastT);state.toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+function score(n){state.score+=n;document.getElementById('score').textContent=String(state.score).padStart(3,'0');document.getElementById('rank').textContent=state.score>180?'Campus Legend':state.score>90?'Deadline Dodger':'Intern'}
+function updateUI(){
+ const vals=[[state.items,3,'p1','p1t','o1','collected'],[state.correct,2,'p2','p2t','o2','correct'],[state.errands,2,'p3','p3t','o3','done']];
+ vals.forEach(([v,max,p,pt,o,label])=>{document.getElementById(p).style.width=(v/max*100)+'%';document.getElementById(pt).textContent=v+' / '+max+' '+label;if(v>=max){document.getElementById(o).classList.add('done');document.querySelector('#'+o+' .tick').textContent='✓'}});
+ if(state.items>=3)document.getElementById('missionHint').textContent='Supplies secured. Go prove your brain works in the Computer Lab.';
+ if(state.correct>=2)document.getElementById('missionHint').textContent='Lab cleared. Canteen has two suspiciously important errands.';
+ if(state.errands>=2)document.getElementById('missionHint').textContent='All side missions cleared. Reach the Submission Desk!';
+ document.getElementById('bag').innerHTML=items.filter(i=>i.taken).map(i=>'<span style="background:#1d3a4a;border:1px solid #376578;border-radius:8px;padding:6px 9px;color:#d8fff8">'+i.e+' '+i.n+'</span>').join('')||'Empty. Academic weapon not found.';
+ if(state.items>=3&&state.correct>=2&&state.errands>=2)document.getElementById('o4').classList.add('done');
+}
+function nearCheck(){state.near=null;for(const b of buildings){const cx=b.x+b.w/2,cy=b.y+b.h/2;if(Math.hypot(player.x-cx,player.y-cy)<105){state.near={id:b.id,label:'INTERACT: '+b.name};break}}
+ if(!state.near){for(const i of items){if(!i.taken&&Math.hypot(player.x-i.x,player.y-i.y)<32){state.near={id:'item',item:i,label:'COLLECT '+i.n};break}}}
+ document.getElementById('intel').textContent=state.near?state.near.label+' — press E to interact.':'Explore the paths and approach a glowing item or building.'}
+function interact(){
+ if(!state.started||state.paused||state.quizOpen)return;nearCheck();if(!state.near){toast('Thora qareeb jao. Building telepathy se unlock nahi hoti.');return}
+ const n=state.near;
+ if(n.id==='item'){n.item.taken=true;state.items++;score(25);feed(n.item.n+' collected! Backpack mein academic hope +1.');updateUI();return}
+ if(n.id==='library'){if(state.items<3)feed('Library says: 3 supplies collect karo. Sirf attendance se kaam nahi chalega.','gold');else feed('Library mission already cleared. Ab lab mein apni izzat test karao.');}
+ if(n.id==='lab'){if(state.items<3){feed('Lab entry denied. Pehle library se supplies lao.','gold');return}if(state.correct>=2){feed('Lab cleared. Ab canteen ke errands baqi hain.');return}openQuiz();}
+ if(n.id==='canteen'){if(state.correct<2){feed('Canteen break locked. Pehle 2 DSA answers sahi do.','gold');return}if(state.errands<2){state.errands++;score(20);feed(state.errands===1?'Errand 1/2: printout collected. Printer ne tumhein judge kiya.':'Errand 2/2: class notes delivered. Social interaction survived.');updateUI()}else feed('Canteen side quest complete. Ab desk par jao.');}
+ if(n.id==='submit'){if(state.items>=3&&state.correct>=2&&state.errands>=2){finish(true)}else feed('Submission blocked. Pehle saare objectives complete karo. Deadline tumhari taraf dekh rahi hai.','gold')}
+}
+function openQuiz(){state.quizOpen=true;const q=quizzes[quizIndex%quizzes.length];document.getElementById('quizQ').textContent=q.q;const a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=v;b.onclick=()=>{state.quizOpen=false;document.getElementById('quiz').style.display='none';if(i===q.correct){state.correct++;score(40);feed('Correct! DSA ne aaj tumhein pehchan liya. ('+state.correct+'/2)','');}else feed('Wrong answer. Stack ne tumhari confidence pop kar di. Try another.','pink');quizIndex++;updateUI()};a.appendChild(b)});document.getElementById('quiz').style.display='grid'}
+function finish(win){state.done=true;document.getElementById('finishTitle').textContent=win?'SUBMISSION SUCCESSFUL!':'DEADLINE GOT HANDS';document.getElementById('finishText').textContent=win?'You survived campus with '+state.score+' points. Assignment submitted. Teacher still suspicious, but proud.':'Time ran out. Score: '+state.score+'. At least the campus remembers your struggle.';document.getElementById('finish').style.display='grid'}
+function tick(t){if(!state.started||state.paused||state.done)return;if(!state.last)state.last=t;const dt=(t-state.last)/1000;state.last=t;state.time-=dt;if(state.time<=0){state.time=0;document.getElementById('timer').textContent='00:00';finish(false);return}const m=Math.floor(state.time/60),s=Math.floor(state.time%60);document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');requestAnimationFrame(tick)}
+function loop(){if(state.started&&!state.paused&&!state.quizOpen&&!state.done){let dx=0,dy=0;if(keys.ArrowUp||keys.w||keys.W)dy--;if(keys.ArrowDown||keys.s||keys.S)dy++;if(keys.ArrowLeft||keys.a||keys.A)dx--;if(keys.ArrowRight||keys.d||keys.D)dx++;if(dx&&dy){dx*=.707;dy*=.707}player.x=Math.max(20,Math.min(W-20,player.x+dx*player.speed));player.y=Math.max(25,Math.min(H-22,player.y+dy*player.speed));nearCheck()}requestAnimationFrame(loop)}
+function pause(){if(!state.started||state.done)return;state.paused=true;document.getElementById('pause').style.display='grid'}
+function resume(){state.paused=false;state.last=0;document.getElementById('pause').style.display='none';requestAnimationFrame(tick)}
+function reset(){location.reload()}
+document.getElementById('startBtn').onclick=()=>{state.started=true;document.getElementById('start').style.display='none';feed('Survival started. GPA left the chat.');requestAnimationFrame(tick)};
+document.getElementById('pauseBtn').onclick=pause;document.getElementById('resumeBtn').onclick=resume;document.getElementById('againBtn').onclick=reset;document.getElementById('closeQuiz').onclick=()=>{state.quizOpen=false;document.getElementById('quiz').style.display='none'};
+document.getElementById('mobileAct').onclick=interact;
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='p')state.paused?resume():pause()});window.addEventListener('keyup',e=>keys[e.key]=false);
+draw();loop();updateUI();
+</script></body></html>
